@@ -1,0 +1,59 @@
+## 스프링 기본 설정하기
+
+### pom.xml
+- 자바 버전 변경하기
+```html
+<java-version>11</java-version> 
+<source>11</source> 
+<target>11</target> 
+<org.springframework-version>5.0.7.RELEASE</org.springframework-version>
+```
+- 스프링 버전 변경하기
+- Servlet/JSP 버전 변경하기
+```
+<!-- Servlet -->
+<dependency>
+	<groupId>javax.servlet</groupId>
+	<artifactId>javax.servlet-api</artifactId>
+	<version>3.1.0</version>
+	<scope>provided</scope>
+</dependency>
+<dependency>
+	<groupId>javax.servlet.jsp</groupId>
+	<artifactId>javax.servlet.jsp-api</artifactId>
+	<version>2.3.3</version>
+	<scope>provided</scope>
+</dependency>
+```
+- 롬복 설치하기
+```
+<dependency>
+    <groupId>org.projectlombok</groupId>
+    <artifactId>lombok</artifactId>
+    <version>1.18.28</version>
+    <scope>provided</scope>
+</dependency>
+
+<dependency>
+   <groupId>org.springframework</groupId>
+   <artifactId>spring-test</artifactId>
+   <version>${org.springframework-version}</version>
+</dependency>
+```
+- log4j 버전 변경
+```
+<dependency>
+	<groupId>log4j</groupId>
+	<artifactId>log4j</artifactId>
+	<version>1.2.17</version>
+</dependency>
+```
+- junit
+```
+<dependency>
+	<groupId>junit</groupId>
+	<artifactId>junit</artifactId>
+	<version>4.12</version>
+	<scope>test</scope>
+</dependency>
+```
