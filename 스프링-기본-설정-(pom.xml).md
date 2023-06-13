@@ -10,7 +10,7 @@
 ```
 - 스프링 버전 변경하기
 - Servlet/JSP 버전 변경하기
-```
+```html
 <!-- Servlet -->
 <dependency>
 	<groupId>javax.servlet</groupId>
@@ -26,7 +26,7 @@
 </dependency>
 ```
 - 롬복 설치하기
-```
+```html
 <dependency>
     <groupId>org.projectlombok</groupId>
     <artifactId>lombok</artifactId>
@@ -41,7 +41,7 @@
 </dependency>
 ```
 - log4j 버전 변경
-```
+```html
 <dependency>
 	<groupId>log4j</groupId>
 	<artifactId>log4j</artifactId>
@@ -49,7 +49,7 @@
 </dependency>
 ```
 - junit
-```
+```html
 <dependency>
 	<groupId>junit</groupId>
 	<artifactId>junit</artifactId>
