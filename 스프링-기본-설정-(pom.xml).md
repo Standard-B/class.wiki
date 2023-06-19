@@ -50,7 +50,7 @@
 </dependency>
 ```
 ### junit 버전 변경하기(pom.xml)
-```
+```html
 <dependency>
     <groupId>junit</groupId>
     <artifactId>junit</artifactId>
@@ -60,7 +60,7 @@
 ```
 ## Spring XML
 ### Spring XML 설정파일(OOO.xml)
-```
+```html
 <?xml version="1.0" encoding="UTF-8"?>
 <beans xmlns="http://www.springframework.org/schema/beans"
 	xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
@@ -71,7 +71,7 @@
 ```
 ## AOP
 ### AOP 설치하기(pom.xml)
-```
+```html
 <dependency>
     <groupId>org.aspectj</groupId>
     <artifactId>aspectjrt</artifactId>
@@ -86,7 +86,7 @@
 ```
 ## RESTful / Ajax
 ### JSON 내보내기(pom.xml)
-```
+```html
 <dependency>
 	<groupId>com.fasterxml.jackson.core</groupId>
 	<artifactId>jackson-databind</artifactId>
@@ -107,7 +107,7 @@
 ```
 ## Request / Response
 ### POST Encoding Filter(web.xml)
-```
+```html
 <filter>
 	<filter-name>encodingFilter</filter-name>
 	<filter-class>org.springframework.web.filter.CharacterEncodingFilter</filter-class>
@@ -123,7 +123,7 @@
 </filter-mapping>
 ```
 ## 사용자 예외 페이지(web.xml)
-```
+```html
 <servlet>
 	<servlet-name>appServlet</servlet-name>
 	<servlet-class>org.springframework.web.servlet.DispatcherServlet</servlet-class>
@@ -140,7 +140,7 @@
 ```
 ## JDBC/MyBatis
 ### Commons DBCP(pom.xml)
-```
+```html
 <dependency>
 	<groupId>commons-dbcp</groupId>
 	<artifactId>commons-dbcp</artifactId>
@@ -148,7 +148,7 @@
 </dependency>
 ```
 ### Commons DBCP(root-context.xml)
-```
+```html
 <bean id="dataSource" class="org.apache.commons.dbcp.BasicDataSource">
 	<property name="driverClassName" value="oracle.jdbc.driver.OracleDriver"></property>
 	<property name="url" value="jdbc:oracle:thin:@localhost:1521:xe"></property>
@@ -157,7 +157,7 @@
 </bean>
 ```
 ### HikariCP(pom.xml)
-```
+```html
 <dependency>
 	<groupId>com.zaxxer</groupId>
 	<artifactId>HikariCP</artifactId>
@@ -165,7 +165,7 @@
 </dependency>
 ```
 ### HikariCP(root-context.xml
-```
+```html
 <bean id="hikariConfig" class="com.zaxxer.hikari.HikariConfig">
 	<property name="driverClassName" value="net.sf.log4jdbc.sql.jdbcapi.DriverSpy"></property>
 	<property name="jdbcUrl" value="jdbc:log4jdbc:oracle:thin:@localhost:1521:xe"></property>
@@ -178,7 +178,7 @@
 </bean>
 ```
 ### MyBatis XML Mapper(pom.xml)
-```
+```html
 <dependency>
 	<groupId>org.mybatis</groupId>
 	<artifactId>mybatis</artifactId>
@@ -205,7 +205,7 @@
 </dependency>
 ```
 ### MyBatis XML Mapper(root-context.xml)
-```
+```html
 <bean id="sessionfactory" class="org.mybatis.spring.SqlSessionFactoryBean">
 	<property name="dataSource" ref="dataSource"></property>
 	<property name="mapperLocations" value="classpath*:mapper/*.xml"></property>
@@ -216,7 +216,7 @@
 </bean>
 ```
 ### MyBatis XML Mapper(mapper)
-```
+```html
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
 <mapper namespace="mybatis">
@@ -224,11 +224,11 @@
 </mapper>
 ```
 ### log4jdbc.log4j2(log4jdbc.log4j2.properties)
-```
+```html
 log4jdbc.spylogdelegator.name=net.sf.log4jdbc.log.slf4j.Slf4jSpyLogDelegator
 ```
 ### log4jdbc.log4j2(pom.xml)
-```
+```html
 <dependency>
 	<groupId>org.bgee.log4jdbc-log4j2</groupId>
 	<artifactId>log4jdbc-log4j2-jdbc4</artifactId>
