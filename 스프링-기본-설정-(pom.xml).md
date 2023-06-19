@@ -1,15 +1,13 @@
 ## 스프링 기본 설정하기
 
-### pom.xml
-- 자바 버전 변경하기
+### 자바 버전 변경하기(pom.xml)
 ```html
 <java-version>11</java-version> 
 <source>11</source> 
 <target>11</target> 
 <org.springframework-version>5.0.7.RELEASE</org.springframework-version>
 ```
-- 스프링 버전 변경하기
-- Servlet/JSP 버전 변경하기
+### Servlet/JSP 버전 변경하기
 ```html
 <!-- Servlet -->
 <dependency>
@@ -25,7 +23,7 @@
 	<scope>provided</scope>
 </dependency>
 ```
-- 롬복 설치하기
+### lombok 설치하기(pom.xml)
 ```html
 <dependency>
     <groupId>org.projectlombok</groupId>
@@ -40,7 +38,7 @@
    <version>${org.springframework-version}</version>
 </dependency>
 ```
-- log4j 버전 변경
+### log4j 버전변경(pom.xml)
 ```html
 <dependency>
 	<groupId>log4j</groupId>
@@ -48,12 +46,180 @@
 	<version>1.2.17</version>
 </dependency>
 ```
-- junit
-```html
+## Spring XML
+### Spring XML 설정파일(OOO.xml)
+```
+<?xml version="1.0" encoding="UTF-8"?>
+<beans xmlns="http://www.springframework.org/schema/beans"
+	xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+	xsi:schemaLocation="http://www.springframework.org/schema/beans
+        https://www.springframework.org/schema/beans/spring-beans.xsd">
+
+</beans>
+```
+## AOP
+### AOP 설치하기(pom.xml)
+```
 <dependency>
-	<groupId>junit</groupId>
-	<artifactId>junit</artifactId>
-	<version>4.12</version>
-	<scope>test</scope>
+    <groupId>org.aspectj</groupId>
+    <artifactId>aspectjrt</artifactId>
+    <version>${org.aspectj-version}</version>
+</dependency>
+		
+<dependency>
+    <groupId>org.aspectj</groupId>
+    <artifactId>aspectjweaver</artifactId>
+    <version>${org.aspectj-version}</version>
+</dependency>
+```
+## RESTful / Ajax
+### JSON 내보내기(pom.xml)
+```
+<dependency>
+	<groupId>com.fasterxml.jackson.core</groupId>
+	<artifactId>jackson-databind</artifactId>
+	<version>2.15.0</version>
+</dependency>
+
+<dependency>
+	<groupId>com.fasterxml.jackson.dataformat</groupId>
+	<artifactId>jackson-dataformat-xml</artifactId>
+	<version>2.15.0</version>
+</dependency>
+
+<dependency>
+	<groupId>com.google.code.gson</groupId>
+	<artifactId>gson</artifactId>
+	<version>2.10.1</version>
+</dependency>
+```
+## Request / Response
+### POST Encoding Filter(web.xml)
+```
+<filter>
+	<filter-name>encodingFilter</filter-name>
+	<filter-class>org.springframework.web.filter.CharacterEncodingFilter</filter-class>
+	<init-param>
+		<param-name>encoding</param-name>
+		<param-value>UTF-8</param-value>
+	</init-param>
+</filter>
+<filter-mapping>
+	<filter-name>encodingFilter</filter-name>
+	<!-- <url-pattern>*</url-pattern> -->
+	<servlet-name>appServlet</servlet-name>
+</filter-mapping>
+```
+## 사용자 예외 페이지(web.xml)
+```
+<servlet>
+	<servlet-name>appServlet</servlet-name>
+	<servlet-class>org.springframework.web.servlet.DispatcherServlet</servlet-class>
+	<init-param>
+		<param-name>contextConfigLocation</param-name>
+		<param-value>/WEB-INF/spring/appServlet/servlet-context.xml</param-value>
+	</init-param>
+	<init-param>
+		<param-name>throwExceptionIfNoHandlerFound</param-name>
+		<param-value>true</param-value>
+	</init-param>
+	<load-on-startup>1</load-on-startup>
+</servlet>
+```
+## JDBC/MyBatis
+### Commons DBCP(pom.xml)
+```
+<dependency>
+	<groupId>commons-dbcp</groupId>
+	<artifactId>commons-dbcp</artifactId>
+	<version>1.4</version>
+</dependency>
+```
+### Commons DBCP(root-context.xml)
+```
+<bean id="dataSource" class="org.apache.commons.dbcp.BasicDataSource">
+	<property name="driverClassName" value="oracle.jdbc.driver.OracleDriver"></property>
+	<property name="url" value="jdbc:oracle:thin:@localhost:1521:xe"></property>
+	<property name="username" value="hr"></property>
+	<property name="password" value="java1234"></property>
+</bean>
+```
+### HikariCP(pom.xml)
+```
+<dependency>
+	<groupId>com.zaxxer</groupId>
+	<artifactId>HikariCP</artifactId>
+	<version>2.7.4</version>
+</dependency>
+```
+### HikariCP(root-context.xml
+```
+<bean id="hikariConfig" class="com.zaxxer.hikari.HikariConfig">
+	<property name="driverClassName" value="net.sf.log4jdbc.sql.jdbcapi.DriverSpy"></property>
+	<property name="jdbcUrl" value="jdbc:log4jdbc:oracle:thin:@localhost:1521:xe"></property>
+	<property name="username" value="hr"></property>
+	<property name="password" value="java1234"></property>
+</bean>
+	
+<bean id="dataSource" class="com.zaxxer.hikari.HikariDataSource" destroy-method="close">
+	<constructor-arg ref="hikariConfig"></constructor-arg>
+</bean>
+```
+### MyBatis XML Mapper(pom.xml)
+```
+<dependency>
+	<groupId>org.mybatis</groupId>
+	<artifactId>mybatis</artifactId>
+	<!-- <version>3.4.6</version> warning 때문에 -->
+	<version>3.5.2</version>
+</dependency>
+
+<dependency>
+	<groupId>org.mybatis</groupId>
+	<artifactId>mybatis-spring</artifactId>
+	<version>1.3.2</version>
+</dependency>
+
+<dependency>
+	<groupId>org.springframework</groupId>
+	<artifactId>spring-tx</artifactId>
+	<version>${org.springframework-version}</version>
+</dependency>
+
+<dependency>
+	<groupId>org.springframework</groupId>
+	<artifactId>spring-jdbc</artifactId>
+	<version>${org.springframework-version}</version>
+</dependency>
+```
+### MyBatis XML Mapper(root-context.xml)
+```
+<bean id="sessionfactory" class="org.mybatis.spring.SqlSessionFactoryBean">
+	<property name="dataSource" ref="dataSource"></property>
+	<property name="mapperLocations" value="classpath*:mapper/*.xml"></property>
+</bean>
+	
+<bean class="org.mybatis.spring.SqlSessionTemplate">
+	<constructor-arg ref="sessionfactory"></constructor-arg>
+</bean>
+```
+### MyBatis XML Mapper(mapper)
+```
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="mybatis">
+
+</mapper>
+```
+### log4jdbc.log4j2(log4jdbc.log4j2.properties)
+```
+log4jdbc.spylogdelegator.name=net.sf.log4jdbc.log.slf4j.Slf4jSpyLogDelegator
+```
+### log4jdbc.log4j2(pom.xml)
+```
+<dependency>
+	<groupId>org.bgee.log4jdbc-log4j2</groupId>
+	<artifactId>log4jdbc-log4j2-jdbc4</artifactId>
+	<version>1.16</version>
 </dependency>
 ```
