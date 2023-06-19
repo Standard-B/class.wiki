@@ -5,6 +5,9 @@
 <java-version>11</java-version> 
 <source>11</source> 
 <target>11</target> 
+```
+### 스프링 버전 변경하기(pom.xml)
+```
 <org.springframework-version>5.0.7.RELEASE</org.springframework-version>
 ```
 ### Servlet/JSP 버전 변경하기
