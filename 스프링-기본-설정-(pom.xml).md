@@ -49,6 +49,15 @@
 	<version>1.2.17</version>
 </dependency>
 ```
+### junit 버전 변경하기(pom.xml)
+```
+<dependency>
+    <groupId>junit</groupId>
+    <artifactId>junit</artifactId>
+    <version>4.12</version>
+    <scope>test</scope>
+</dependency> 
+```
 ## Spring XML
 ### Spring XML 설정파일(OOO.xml)
 ```
